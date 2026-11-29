@@ -1,3 +1,4 @@
+package Archive;
 class Ship {
     int size;
     String name;
