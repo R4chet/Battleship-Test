@@ -2,34 +2,49 @@ import java.util.Scanner;
 import java.util.Arrays;
 
 public class Board {
-    public static void boardCreation(char[][] board) {
+    public static void boardCreation(char[][] board, char[][] emptyBoard) {
         System.out.println("===========================================================================================");
         System.out.println("                                    [PREPARATION]");
         System.out.println("===========================================================================================");
-        printBoard(board);
         
+        printBoard(board);
         System.out.println("[Place your Carrier (size 5)]");
         placementSelection(board, 5);
+        System.out.println("-------------------------------------------------------------------------------------------");
+
         printBoard(board);
-        
         System.out.println("[Place your Battleship (size 4)]");
         placementSelection(board, 4);
+        System.out.println("-------------------------------------------------------------------------------------------");
+        
         printBoard(board);
-
         System.out.println("[Place your Destroyer (size 3)]");
         placementSelection(board, 3);
-        printBoard(board);
+        System.out.println("-------------------------------------------------------------------------------------------");
         
+        printBoard(board); 
         System.out.println("[Place your Submarine (size 3)]");
         placementSelection(board, 3);
+        System.out.println("-------------------------------------------------------------------------------------------");
+        
         printBoard(board);
-
         System.out.println("[Place your Patrolboat (size 2)]");
         placementSelection(board, 2);
+        System.out.println("-------------------------------------------------------------------------------------------");
+        
         printBoard(board);
+        System.out.println("All ships have been placed.");
+        System.out.println("Confirm (1)");
+        System.out.println("Reset Board (0)");
+
+        int selection = Utilities.inputChoice(0, 1);
+        switch (selection) {
+            case 1:
+            case 0:
+                copyBoard(emptyBoard, board);
+        }
+        
     }  
-    
-    
 
     public static void printBoard(char[][] board) {
         for (int i = 0; i < board.length ; i++) {
@@ -53,20 +68,25 @@ public class Board {
                 int x1 = Utilities.inputChoice(0, 9);
                 System.out.print("Enter Y coordinate: ");
                 int y1 = Utilities.inputChoice(0, 9);
-                if (checkVerticalObstruction(board, 5, x1, y1)) {
+                if (checkVerticalObstruction(board, shipSize, x1, y1)) {
                     placeShipVertical(board, shipSize, x1, y1);
+                } else {
+                    placementSelection(board, shipSize);
                 }
-                break;
+                return;
             case 2: 
                 System.out.print("Enter X coordinate: ");
                 int x2 = Utilities.inputChoice(0, 9);
                 System.out.print("Enter Y coordinate: ");
                 int y2 = Utilities.inputChoice(0, 9);
-                if (checkHorizontalObstruction(board, 5, x2, y2)) {
+                if (checkHorizontalObstruction(board, shipSize, x2, y2)) {
                     placeShipHorizontal(board, shipSize, x2, y2);
+                } else {
+                    placementSelection(board, shipSize);
                 }
-                break;
+                return;
         }
+        
         return;
     }
 
@@ -83,7 +103,6 @@ public class Board {
         for (int i = 0; i < shipSize; i++) {
             if (board[y + i][x] == '#') {
                 System.out.println("Error: Placement obstructed."); 
-                
                 return false; 
             }
         } return true;
@@ -92,7 +111,8 @@ public class Board {
     public static boolean checkHorizontalObstruction(char[][] board, int shipSize, int x, int y) {
         for (int i = 0; i < shipSize; i++) {
             if (board[y][x + i] == '#') {
-                System.out.println("Error: Placement obstructed."); return false; 
+                System.out.println("Error: Placement obstructed."); 
+                return false; 
             }
         } return true;
             

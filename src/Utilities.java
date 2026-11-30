@@ -31,17 +31,19 @@ public class Utilities {
     }
 
     public static int inputChoice(int min, int max) {
+        int choice;
         Scanner input = new Scanner(System.in);
-        int choice = min;
-        if (input.hasNextInt()) {
+        if (input.hasNextInt() == true) {
             choice = input.nextInt();
-            input.close();
-            if (choice >= min && choice <= max)
-                return choice;
-            inputChoice(min,max);
         } else {
-            inputChoice(min,max);
+            System.out.println("Error: Invalid selection.");
+            choice = -1;
         }
-        return -1;
+        if (choice >= min && choice <= max) {
+            return choice;
+        } else {
+            System.out.println("Error: Invalid selection.");
+            return -1;
+        }
     }
 }
