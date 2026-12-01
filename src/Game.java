@@ -6,7 +6,6 @@ public class Game {
         char[][] playerBoard = new char[10][10];
         char[][] computerBoard = new char[10][10];
         char[][] computerBoardHidden = new char[10][10];
-        int hit;
 
         clearBoard(playerBoard);
         clearBoard(computerBoard);

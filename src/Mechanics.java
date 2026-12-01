@@ -64,11 +64,9 @@ public class Mechanics {
         return;
     }
 
-    public static void targetNext(int coordinates) {
+    //public static void targetNext(int coordinates) {}
 
-    }
-
-    public static void computerTargetAlgorithm(char[][] board, int compressedCoordinates, boolean hit) {
+    /*public static void computerTargetAlgorithm(char[][] board, int compressedCoordinates, boolean hit) {
         if (hit) {
             targetNext(compressedCoordinates);
         } else {
@@ -76,5 +74,5 @@ public class Mechanics {
         }
         Utilities.enterToContinue();
         return;
-    }
+    }*/
 }

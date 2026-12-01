@@ -50,18 +50,6 @@ public class Utilities {
         }
     }
 
-    public static int coordinateCompression(int x, int y) {
-        return x + y;
-    }   
-    
-    public static int coordinateDecryptX(int coordinate, char[][] board) {
-        return coordinate % board.length;
-    }
-
-    public static int coordinateDecryptY(int coordinate, char[][] board) {
-        return coordinate / board.length;
-    }
-
     public static void copyBoard(char[][] copiedBoard, char[][] currentBoard) {
         for (int i = 0; i < copiedBoard.length ; i++) {
             for (int j = 0; j < copiedBoard[0].length; j++) {
