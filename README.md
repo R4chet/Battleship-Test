@@ -11,6 +11,7 @@ The following are the features added that are not present in the original game:
 - Automatic ship assignment, places ships for you automatically.
 
 ## How to use
+Run the game from the Game.java file.
 At launch, it will ask you to pick a board size. 10 is recommended for the best gameplay.
 All menus in the game are navigated by inputting the numbers associated with them, entering invalid inputs will only prompt you to try again.
 
