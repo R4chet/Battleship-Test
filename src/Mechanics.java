@@ -204,9 +204,9 @@ public class Mechanics {
         }
 
         if (count > 0) {
-            System.out.println("The opponent's Clusterbomb damanged " + count + " allied vessel(s).");
+            System.out.println("The opponent's Clusterbomb damaged " + count + " allied vessel(s).");
         } else {
-            System.out.println("The opponen's Clusterbomb failed to damage any targets.");
+            System.out.println("The opponent's Clusterbomb failed to damage any targets.");
         }
     }
 
