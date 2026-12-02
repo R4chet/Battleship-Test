@@ -3,9 +3,21 @@ import java.util.Arrays;
 
 public class Game {
     public static void main(String[] args) {
-        char[][] playerBoard = new char[10][10];
-        char[][] computerBoard = new char[10][10];
-        char[][] computerBoardHidden = new char[10][10];
+        System.out.println("===========================================================================================");
+        System.out.println("                                 [[Pre-launch Settings]]");
+        System.out.println("===========================================================================================");
+        System.out.println("Enter the dimensions of the board (min 10; max 100): ");
+        int dimension;
+        do {
+            dimension = Utilities.inputChoice(10, 100);
+        } while (dimension == -1);
+
+        char[][] playerBoard = new char[dimension][dimension];
+        char[][] computerBoard = new char[dimension][dimension];
+        char[][] computerBoardHidden = new char[dimension][dimension];
+        clearBoard(computerBoardHidden);
+        clearBoard(computerBoard);
+        clearBoard(playerBoard);
 
         clearBoard(playerBoard);
         clearBoard(computerBoard);
@@ -15,19 +27,12 @@ public class Game {
     }
 
     public static void clearBoard(char[][] currentBoard) {
-        char[][] emptyBoard = {
-            "..........".toCharArray(),
-            "..........".toCharArray(),
-            "..........".toCharArray(),
-            "..........".toCharArray(),
-            "..........".toCharArray(),
-            "..........".toCharArray(),
-            "..........".toCharArray(),
-            "..........".toCharArray(),
-            "..........".toCharArray(),
-            "..........".toCharArray()
-        };
-        Utilities.copyBoard(emptyBoard, currentBoard);
+        for (int i = 0; i < currentBoard.length; i++) {
+            for (int j = 0; j < currentBoard.length; j++) {
+                currentBoard[j][i] = '.';
+            }
+        }
+        return;
     }
 
     public static void gameStart(char[][] playerBoard, char[][] computerBoard, char[][] computerBoardHidden) {
@@ -47,6 +52,7 @@ public class Game {
             System.out.println("                                     [[YOU WIN]]");
             System.out.println("===========================================================================================");
             Utilities.enterToContinue();
+            Utilities.mainMenu(playerBoard, computerBoard, computerBoardHidden);
             return;
         }
 
@@ -57,6 +63,7 @@ public class Game {
             System.out.println("                                     [[YOU LOSE]]");
             System.out.println("===========================================================================================");
             Utilities.enterToContinue();
+            Utilities.mainMenu(playerBoard, computerBoard, computerBoardHidden);
             return;
         } else {
             round(playerBoard, computerBoard, computerBoardHidden);
@@ -73,10 +80,11 @@ public class Game {
         System.out.println("\nSelect an action: ");
         System.out.println("(1) Attack");
         System.out.println("(2) View Opponent's board");
+        System.out.println("(3) Destroy all enemy ships [CHEAT]");
         System.out.println("(0) Quit to menu");
         int selection;
         do {
-            selection = Utilities.inputChoice(0, 2);
+            selection = Utilities.inputChoice(0, 3);
         } while (selection == -1);
 
         switch (selection) {
@@ -91,10 +99,12 @@ public class Game {
                 System.out.println("-------------------------------------------------------------------------------------------");
                 actionMenu(playerBoard, computerBoard, computerBoardHidden);
                 break;
-            case 0:
-                clearBoard(computerBoardHidden);
+            case 3:
                 clearBoard(computerBoard);
-                clearBoard(playerBoard);
+                System.out.println("\n[[All enemy ships destroyed.]]\n");
+                Utilities.enterToContinue();
+                break;
+            case 0:
                 Utilities.mainMenu(playerBoard, computerBoard, computerBoardHidden);
                 break;
         }

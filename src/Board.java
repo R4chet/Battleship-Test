@@ -52,6 +52,7 @@ public class Board {
         System.out.println("(1) Confirm");
         System.out.println("(2) Reset Board");
         System.out.println("(0) Return to main menu");
+        System.out.println("-------------------------------------------------------------------------------------------");
 
         selection = -1;
 
@@ -59,6 +60,7 @@ public class Board {
             selection = Utilities.inputChoice(0, 2);
             switch (selection) {
                 case 1:
+                    System.out.println("-------------------------------------------------------------------------------------------");
                     System.out.println("Starting game...");
                     generateBoard(computerBoard);
                     Game.gameStart(playerBoard, computerBoard, computerBoardHidden);
@@ -90,15 +92,15 @@ public class Board {
     public static void printBoard(char[][] board) {
         System.out.print("  ");
         for (int i = 0; i < board.length; i++) {
-            System.out.print(i + " ");
+            System.out.printf("%3d",i);
         }
         System.out.println();
 
         for (int i = 0; i < board.length; i++) {
             for (int j = 0; j < board[0].length; j++) {
                 if (j == 0)
-                    System.out.print(i + " ");
-                System.out.print(board[i][j] + " ");
+                    System.out.printf("%-2d", i);
+                System.out.printf("%3c",board[i][j]);
                 if (j != board[0].length - 1)
                     continue;
                 System.out.println("");

@@ -15,21 +15,25 @@ public class Utilities {
         System.out.println("|/ \\___/ |/     \\|   )_(      )_(   (_______/(_______/\\_______)|/     \\|\\_______/|/\n");
         
         System.out.println("===========================================================================================");
-        System.out.println("Welcome to a modified version of BATTLESHIP!");
+        System.out.println("Welcome to BATTLESHIP!");
         System.out.println("(1) Start");
         System.out.println("(0) Exit");
         System.out.println("===========================================================================================");
+        Game.clearBoard(computerBoardHidden);
+        Game.clearBoard(computerBoard);
+        Game.clearBoard(playerBoard);
         int selection = inputChoice(0,1);
         switch (selection) {
             case 1:
                 Board.boardCreation(playerBoard, computerBoard, computerBoardHidden);
-                return;
+                break;
             case 0:
-                return;
+                break;
             case -1:
                 mainMenu(playerBoard, computerBoard, computerBoardHidden);
-                return;
+                break;
         }
+        return;
     }
 
     public static int inputChoice(int min, int max) {
