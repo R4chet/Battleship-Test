@@ -48,6 +48,7 @@ public class Game {
     // Allows the player and computer to take turns attacking each other's ships.
     // Also checks to see who wins.
     public static void round(char[][] playerBoard, char[][] computerBoard, char[][] computerBoardHidden) {
+        // PLAYER TURN
         actionMenu(playerBoard, computerBoard, computerBoardHidden);
         if (checkRemainingShipParts(computerBoard) == 0 && checkRemainingShipParts(playerBoard) == 0) {
             return;
@@ -60,6 +61,7 @@ public class Game {
             return;
         }
 
+        // COMPUTER TURN
         switch ((int)(Math.random()*3) + 1) {
             case 1:
                 Mechanics.artilleryRandom(playerBoard);
@@ -80,6 +82,7 @@ public class Game {
             Utilities.mainMenu(playerBoard, computerBoard, computerBoardHidden);
             return;
         } else {
+            // Recursive loop until last one standing.
             round(playerBoard, computerBoard, computerBoardHidden);
         }
     }
