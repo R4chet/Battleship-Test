@@ -85,12 +85,15 @@ public class Mechanics {
         int count = 0;
         System.out.print("X: ");
         do {
-            x = Utilities.inputChoice(1, board.length - 2) - 1;
+            x = Utilities.inputChoice(1, board.length - 2);
         } while (x == -1);
         System.out.print("Y: ");
         do {
-            y = Utilities.inputChoice(1, board.length - 2) - 1;
+            y = Utilities.inputChoice(1, board.length - 2);
         } while (y == -1);
+
+        x -= 1;
+        y -= 1;
 
         for (int i = y; i <= y + 2; i++) {
             for (int j = x; j <= x + 2; j++) {
@@ -110,6 +113,10 @@ public class Mechanics {
     }
     
     public static void artilleryRandom(char[][] board) {
+        System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+        System.out.println("===========================================================================================");
+        System.out.println("                                   [[Opponent's Turn]]");
+        System.out.println("===========================================================================================");
         System.out.println("The Opponent uses an Artillery Shell");
         int x;
         int y;
@@ -137,6 +144,10 @@ public class Mechanics {
     }
 
     public static void torpedoLaunchRandom(char[][] board) {
+        System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+        System.out.println("===========================================================================================");
+        System.out.println("                                   [[Opponent's Turn]]");
+        System.out.println("===========================================================================================");
         System.out.println("The Opponent uses a Torpedo");
         int count = 0;
         int x = (int)(Math.random() * board.length);
@@ -165,11 +176,17 @@ public class Mechanics {
     }
 
     public static void clusterBombRandom (char[][] board) {
+        System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+        System.out.println("===========================================================================================");
+        System.out.println("                                   [[Opponent's Turn]]");
+        System.out.println("===========================================================================================");
         System.out.println("The Opponent uses a Clusterbomb");
-        int x = (int)(Math.random()*((board.length-2) - 1));
-        int y = (int)(Math.random()*((board.length-2) - 1));
+        int x = (int)(Math.random()*(board.length-2)+1);
+        int y = (int)(Math.random()*(board.length-2)+1);
         int count = 0;
-        System.out.print("X: ");
+
+        x -= 1;
+        y -= 1;
 
         for (int i = y; i <= y + 2; i++) {
             for (int j = x; j <= x + 2; j++) {

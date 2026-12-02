@@ -42,12 +42,15 @@ public class Game {
 
         Utilities.enterToContinue();
         round(playerBoard, computerBoard, computerBoardHidden);
+        Utilities.mainMenu(playerBoard, computerBoard, computerBoardHidden);
         return;
     }
 
     public static void round(char[][] playerBoard, char[][] computerBoard, char[][] computerBoardHidden) {
         actionMenu(playerBoard, computerBoard, computerBoardHidden);
-        if (checkRemainingShipParts(computerBoard) == 0) {
+        if (checkRemainingShipParts(computerBoard) == 0 && checkRemainingShipParts(playerBoard) == 0) {
+            return;
+        } else if (checkRemainingShipParts(computerBoard) == 0) {
             System.out.println("===========================================================================================");
             System.out.println("                                     [[YOU WIN]]");
             System.out.println("===========================================================================================");
@@ -147,8 +150,10 @@ public class Game {
                 Utilities.enterToContinue();
                 break;
             case 0:
-                Utilities.mainMenu(playerBoard, computerBoard, computerBoardHidden);
-                break;
+                clearBoard(computerBoardHidden);
+                clearBoard(computerBoard);
+                clearBoard(playerBoard);
+                return;
         }
         return;
     }
