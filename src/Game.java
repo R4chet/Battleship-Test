@@ -23,6 +23,7 @@ public class Game {
         
     }
 
+    // Fills board with '.' which signify unknown spaces.
     public static void clearBoard(char[][] currentBoard) {
         for (int i = 0; i < currentBoard.length; i++) {
             for (int j = 0; j < currentBoard.length; j++) {
@@ -32,6 +33,7 @@ public class Game {
         return;
     }
 
+    // Begins the round function after everything is set.
     public static void gameStart(char[][] playerBoard, char[][] computerBoard, char[][] computerBoardHidden) {
         System.out.println("Setting up oppenent's board...");
         System.out.println("Hiding opponent's ships...");
@@ -43,6 +45,8 @@ public class Game {
         return;
     }
 
+    // Allows the player and computer to take turns attacking each other's ships.
+    // Also checks to see who wins.
     public static void round(char[][] playerBoard, char[][] computerBoard, char[][] computerBoardHidden) {
         actionMenu(playerBoard, computerBoard, computerBoardHidden);
         if (checkRemainingShipParts(computerBoard) == 0 && checkRemainingShipParts(playerBoard) == 0) {
@@ -80,6 +84,8 @@ public class Game {
         }
     }
 
+    // A menu that lets the player choose between attacking, viewing the enemy's board, 
+    // and some Quality of Life options.
     public static void actionMenu(char[][] playerBoard, char[][] computerBoard, char[][] computerBoardHidden) {
         System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
         System.out.println("===========================================================================================");
@@ -158,6 +164,7 @@ public class Game {
         return;
     }
 
+    // Checks how many remaining ships there are in the specified board.
     public static int checkRemainingShipParts(char[][] board) {
         int count = 0;
         for (int i = 0; i < board.length; i++) {

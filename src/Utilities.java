@@ -2,6 +2,7 @@ import java.util.Scanner;
 import java.util.Arrays;
 
 public class Utilities {
+    // This method prints a main menu for the player to navigate; allows them to start game or exit the program.
     public static void mainMenu(char[][] playerBoard, char[][] computerBoard, char[][] computerBoardHidden) {
         System.out.print("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
         System.out.println("===========================================================================================");
@@ -36,6 +37,8 @@ public class Utilities {
         return;
     }
 
+    // This method only receives integer inputs, within the minimum and maximum range of the argument;
+    // Returns a sentinel value of -1 otherwise
     public static int inputChoice(int min, int max) {
         int choice;
         Scanner input = new Scanner(System.in);
@@ -54,6 +57,7 @@ public class Utilities {
         }
     }
 
+    // Allows you to press enter to continue; allows player to pace themselves in the interface.
     public static void enterToContinue() {
         Scanner input = new Scanner(System.in);
         System.out.println("Press enter to continue.");

@@ -2,6 +2,7 @@ import java.util.Scanner;
 import java.util.Arrays;
 
 public class Board {
+    // Uses the functions in this class the prepare the player's board.
     public static void boardCreation(char[][] playerBoard, char[][] computerBoard, char[][] computerBoardHidden) {
         System.out.println("===========================================================================================");
         System.out.println("                                    [PREPARATION]");
@@ -81,6 +82,7 @@ public class Board {
         
     }
 
+    // Automatically creates a board with all the five ships positioned.
     public static void generateBoard(char[][] board){
         placementRandomGeneration(board, 5);
         placementRandomGeneration(board, 4);
@@ -89,6 +91,7 @@ public class Board {
         placementRandomGeneration(board, 2);
     }
 
+    // Prints a specified board and numbers representing coordinates on the x and y-axis
     public static void printBoard(char[][] board) {
         System.out.print("  ");
         for (int i = 0; i < board.length; i++) {
@@ -109,7 +112,7 @@ public class Board {
         return;
     }
 
-    // Ship Placement
+    // Allows you to choose to place ships vertically or horizontally, and where.
     public static void placementSelection(char[][] board, int shipSize) {
         System.out.println("Choose vertical (1) or horizontal (2) placement.");
         int selection = Utilities.inputChoice(1, 2);
@@ -143,6 +146,7 @@ public class Board {
         return;
     }
 
+    // Similar to placementSelection, but does everything with randomly generated inputs.
     public static void placementRandomGeneration(char[][] board, int shipSize) {
         int selection = ((int)(Math.random()*2)+1);
         switch (selection) {
@@ -170,6 +174,7 @@ public class Board {
         }
     }
 
+    // Checks to see if there are other ships obstructing the ship being placed horizontally.
     public static boolean checkVerticalObstruction(char[][] board, int shipSize, int x, int y) {
         for (int i = 0; i < shipSize; i++) {
             if (board[y + i][x] == '#') {
@@ -178,6 +183,7 @@ public class Board {
         } return true;
     }
 
+    // Checks to see if there are other ships obstructing the ship being placed vertically.
     public static boolean checkHorizontalObstruction(char[][] board, int shipSize, int x, int y) {
         for (int i = 0; i < shipSize; i++) {
             if (board[y][x + i] == '#') {
@@ -187,12 +193,14 @@ public class Board {
             
     }
 
+    // Builds ships from top to bottom.
     public static void placeShipVertical(char[][] board, int shipSize, int x, int y) {
         for (int i = 0; i < shipSize; i++) {
             board[y + i][x] = '#';
         } return;
     }
 
+    // Builds ships from left to right.
     public static void placeShipHorizontal(char[][] board, int shipSize, int x, int y) {
         for(int i = 0; i < shipSize; i++) {
             board[y][x + i] = '#';

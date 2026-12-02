@@ -2,6 +2,7 @@ import java.util.Scanner;
 import java.util.Arrays;
 
 public class Mechanics {
+    // This method allows the player to target spaces on the opponent's board.
     public static void artillery(char[][] trueBoard, char[][] hiddenBoard){
         System.out.println("-------------------------------------------------------------------------------------------");
         System.out.println("                  Enter the coordinates of the space you are attacking.");
@@ -35,7 +36,8 @@ public class Mechanics {
         }
         return;
     }
-
+    
+    // This method allows the player to target the first ship part along the y-axis they choose.
     public static void torpedoLaunch(char[][] board, char[][] hiddenBoard) {
         System.out.println("-------------------------------------------------------------------------------------------");
         System.out.println("                  Enter the coordinates of the region you are launching from.");
@@ -73,7 +75,8 @@ public class Mechanics {
             System.out.println("The torpedo failed to hit targets.");
         return;
     }
-
+    
+    // This method allows the player to target ships within a 3x3 space with an 80% chance of success per tile.
     public static void clusterBomb (char[][] board, char[][] hiddenBoard) {
         System.out.println("-------------------------------------------------------------------------------------------");
         System.out.println("                  Enter the coordinates of the region you are attacking.");
@@ -112,6 +115,7 @@ public class Mechanics {
         }
     }
     
+    // This method allows the computer to target spaces on the player's board.
     public static void artilleryRandom(char[][] board) {
         System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
         System.out.println("===========================================================================================");
@@ -143,6 +147,7 @@ public class Mechanics {
         return;
     }
 
+    // This method allows the computer to target the first ship part along the y-axis they choose.
     public static void torpedoLaunchRandom(char[][] board) {
         System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
         System.out.println("===========================================================================================");
@@ -175,6 +180,7 @@ public class Mechanics {
         return;
     }
 
+    // This method allows the player to target ships within a 3x3 space with an 80% chance of success per tile.
     public static void clusterBombRandom (char[][] board) {
         System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
         System.out.println("===========================================================================================");
