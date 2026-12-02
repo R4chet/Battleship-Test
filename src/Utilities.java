@@ -54,15 +54,6 @@ public class Utilities {
         }
     }
 
-    public static void copyBoard(char[][] copiedBoard, char[][] currentBoard) {
-        for (int i = 0; i < copiedBoard.length ; i++) {
-            for (int j = 0; j < copiedBoard[0].length; j++) {
-                currentBoard[i][j] = copiedBoard[i][j];
-            }
-        }
-        return;
-    }
-
     public static void enterToContinue() {
         Scanner input = new Scanner(System.in);
         System.out.println("Press enter to continue.");

@@ -2,10 +2,11 @@ import java.util.Scanner;
 import java.util.Arrays;
 
 public class Mechanics {
-    public static void targetOpponentSpace(char[][] trueBoard, char[][] hiddenBoard){
+    public static void artillery(char[][] trueBoard, char[][] hiddenBoard){
         System.out.println("-------------------------------------------------------------------------------------------");
         System.out.println("                  Enter the coordinates of the space you are attacking.");
         System.out.println("-------------------------------------------------------------------------------------------");
+        System.out.println("Artillery shells are guaranteed to hit, if the targeted space contains an enemy ship. It \nalso gives information on where the enemy isn't if you missed.");
         Board.printBoard(hiddenBoard);
         int x;
         int y;
@@ -29,16 +30,87 @@ public class Mechanics {
             hiddenBoard[y][x] = 'o';
         } else if (trueBoard[y][x] == 'o' || trueBoard[y][x] == 'X') {
             System.out.println("This space has already been targeted previously. Please enter a different coordinate.");
-            targetOpponentSpace(trueBoard, hiddenBoard);
+            artillery(trueBoard, hiddenBoard);
             return;
         }
-        System.out.println("\n[[Preview of Oppenent's board]]");
-        Board.printBoard(hiddenBoard);
-        Utilities.enterToContinue();
         return;
     }
 
-    public static void targetRandom(char[][] board) {
+    public static void torpedoLaunch(char[][] board, char[][] hiddenBoard) {
+        System.out.println("-------------------------------------------------------------------------------------------");
+        System.out.println("                  Enter the coordinates of the region you are launching from.");
+        System.out.println("-------------------------------------------------------------------------------------------");
+        System.out.println("Torpedoes launch from any position in the x-axis, and have a chance to miss targets. They \nalso have a chance to explode against debris.");
+        Board.printBoard(hiddenBoard);
+        int count = 0;
+        int x;
+        int y = board.length-1;
+        int i = 0;
+        int coinFlip = (int)(Math.random()*2) + 1; 
+        System.out.println("[[Torpedo]]");
+        System.out.print("X: ");
+        do {
+            x = Utilities.inputChoice(0, board.length);
+        } while (x == -1);
+
+        while (i <= y) {
+            if (board[y-i][x] == 'X') {
+                if (coinFlip < 1.75) {
+                    System.out.println("Torpedo has crashed against debris.");
+                    break;
+                }
+            } else if (board[y - i][x] == '#' && (int)(Math.random()*2) + 1 > 1.10) {
+                board[y-i][x] = 'X';
+                hiddenBoard[y-i][x] = 'X';
+                System.out.println("Torpedo has hit an enemy vessel.");
+                count++;
+                break;
+            } 
+            i++;
+        }
+
+        if (count == 0) 
+            System.out.println("The torpedo failed to hit targets.");
+        return;
+    }
+
+    public static void clusterBomb (char[][] board, char[][] hiddenBoard) {
+        System.out.println("-------------------------------------------------------------------------------------------");
+        System.out.println("                  Enter the coordinates of the region you are attacking.");
+        System.out.println("-------------------------------------------------------------------------------------------");
+        System.out.println("Cluster bombs have a chance to damage targets in a 3x3 area, but does not give away \npositions of missed targets. ");
+        Board.printBoard(hiddenBoard);
+        int x;
+        int y;
+        int count = 0;
+        System.out.print("X: ");
+        do {
+            x = Utilities.inputChoice(1, board.length - 2) - 1;
+        } while (x == -1);
+        System.out.print("Y: ");
+        do {
+            y = Utilities.inputChoice(1, board.length - 2) - 1;
+        } while (y == -1);
+
+        for (int i = y; i <= y + 2; i++) {
+            for (int j = x; j <= x + 2; j++) {
+                if (board[i][j] == '#' && Math.random() > 0.20) {
+                    board[i][j] = 'X';
+                    hiddenBoard[i][j] = 'X';
+                    count++;
+                }
+            }
+        }
+
+        if (count > 0) {
+            System.out.println("The Clusterbomb successfully damanged " + count + " target(s).");
+        } else {
+            System.out.println("The Clusterbomb failed to damage any targets.");
+        }
+    }
+    
+    public static void artilleryRandom(char[][] board) {
+        System.out.println("The Opponent uses an Artillery Shell");
         int x;
         int y;
         do {
@@ -56,7 +128,7 @@ public class Mechanics {
             System.out.println("Your opponent missed.");
             board[y][x] = 'o';
         } else if (board[y][x] == 'o') {
-            targetRandom(board);
+            artilleryRandom(board);
         }
 
         System.out.println("\n[[Preview of your board]]");
@@ -64,15 +136,55 @@ public class Mechanics {
         return;
     }
 
-    //public static void targetNext(int coordinates) {}
+    public static void torpedoLaunchRandom(char[][] board) {
+        System.out.println("The Opponent uses a Torpedo");
+        int count = 0;
+        int x = (int)(Math.random() * board.length);
+        int y = board.length-1;
+        int i = 0;
+        int coinFlip = (int)(Math.random()*2) + 1; 
 
-    /*public static void computerTargetAlgorithm(char[][] board, int compressedCoordinates, boolean hit) {
-        if (hit) {
-            targetNext(compressedCoordinates);
-        } else {
-            targetRandom(board);
+        while (i <= y) {
+            if (board[y-i][x] == 'X') {
+                if (coinFlip < 1.75) {
+                    System.out.println("The opponent's Torpedo has crashed against debris.");
+                    break;
+                }
+            } else if (board[y - i][x] == '#' && (int)(Math.random()*2) + 1 > 1.10) {
+                board[y-i][x] = 'X';
+                System.out.println("The opponent's Torpedo has hit an allied vessel.");
+                count++;
+                break;
+            } 
+            i++;
         }
-        Utilities.enterToContinue();
+
+        if (count == 0) 
+            System.out.println("The enemy's Torpedo failed to hit allied vessels.");
         return;
-    }*/
+    }
+
+    public static void clusterBombRandom (char[][] board) {
+        System.out.println("The Opponent uses a Clusterbomb");
+        int x = (int)(Math.random()*((board.length-2) - 1));
+        int y = (int)(Math.random()*((board.length-2) - 1));
+        int count = 0;
+        System.out.print("X: ");
+
+        for (int i = y; i <= y + 2; i++) {
+            for (int j = x; j <= x + 2; j++) {
+                if (board[i][j] == '#' && Math.random() > 0.20) {
+                    board[i][j] = 'X';
+                    count++;
+                }
+            }
+        }
+
+        if (count > 0) {
+            System.out.println("The opponent's Clusterbomb damanged " + count + " allied vessel(s).");
+        } else {
+            System.out.println("The opponen's Clusterbomb failed to damage any targets.");
+        }
+    }
+
 }

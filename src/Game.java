@@ -56,7 +56,17 @@ public class Game {
             return;
         }
 
-        Mechanics.targetRandom(playerBoard);
+        switch ((int)(Math.random()*3) + 1) {
+            case 1:
+                Mechanics.artilleryRandom(playerBoard);
+                break;
+            case 2:
+                Mechanics.torpedoLaunchRandom(playerBoard);
+                break;
+            case 3:
+                Mechanics.clusterBombRandom(playerBoard);
+                break;
+        }
         Utilities.enterToContinue();
         if (checkRemainingShipParts(playerBoard) == 0) {
             System.out.println("===========================================================================================");
@@ -81,15 +91,42 @@ public class Game {
         System.out.println("(1) Attack");
         System.out.println("(2) View Opponent's board");
         System.out.println("(3) Destroy all enemy ships [CHEAT]");
+        System.out.println("(4) Self-destruct ships");
         System.out.println("(0) Quit to menu");
+        System.out.println("===========================================================================================");
         int selection;
         do {
-            selection = Utilities.inputChoice(0, 3);
+            selection = Utilities.inputChoice(0, 4);
         } while (selection == -1);
 
         switch (selection) {
             case 1:
-                Mechanics.targetOpponentSpace(computerBoard, computerBoardHidden);
+                System.out.println("===========================================================================================");
+                System.out.println("(1) Artillery Shell");
+                System.out.println("(2) Torpedo");
+                System.out.println("(3) Clusterbomb");
+                System.out.println("===========================================================================================");
+                do {
+                    selection = Utilities.inputChoice(1, 3);
+                } while (selection == -1);
+                if (selection == 1) {
+                    Mechanics.artillery(computerBoard, computerBoardHidden);
+                    System.out.println("\n[[Preview of Oppenent's board]]");
+                    Board.printBoard(computerBoardHidden);
+                    Utilities.enterToContinue();
+                }
+                if (selection == 2) {
+                    Mechanics.torpedoLaunch(computerBoard, computerBoardHidden);
+                    System.out.println("\n[[Preview of Oppenent's board]]");
+                    Board.printBoard(computerBoardHidden);
+                    Utilities.enterToContinue();
+                }
+                if (selection == 3) {
+                    Mechanics.clusterBomb(computerBoard, computerBoardHidden);
+                    System.out.println("\n[[Preview of Oppenent's board]]");
+                    Board.printBoard(computerBoardHidden);
+                    Utilities.enterToContinue();
+                }
                 break;
             case 2:
                 System.out.println("-------------------------------------------------------------------------------------------");
@@ -102,6 +139,11 @@ public class Game {
             case 3:
                 clearBoard(computerBoard);
                 System.out.println("\n[[All enemy ships destroyed.]]\n");
+                Utilities.enterToContinue();
+                break;
+            case 4:
+                clearBoard(playerBoard);
+                System.out.println("\n[[All allied ships destroyed.]]\n");
                 Utilities.enterToContinue();
                 break;
             case 0:
