@@ -18,10 +18,7 @@ public class Game {
         clearBoard(computerBoardHidden);
         clearBoard(computerBoard);
         clearBoard(playerBoard);
-
-        clearBoard(playerBoard);
-        clearBoard(computerBoard);
-        clearBoard(computerBoardHidden);
+        
         Utilities.mainMenu(playerBoard, computerBoard, computerBoardHidden);
         
     }
