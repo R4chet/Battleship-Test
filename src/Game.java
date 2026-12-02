@@ -95,11 +95,12 @@ public class Game {
         System.out.println("(2) View Opponent's board");
         System.out.println("(3) Destroy all enemy ships [CHEAT]");
         System.out.println("(4) Self-destruct ships");
+        System.out.println("(5) Skip turn");
         System.out.println("(0) Quit to menu");
         System.out.println("===========================================================================================");
         int selection;
         do {
-            selection = Utilities.inputChoice(0, 4);
+            selection = Utilities.inputChoice(0, 5);
         } while (selection == -1);
 
         switch (selection) {
@@ -148,6 +149,8 @@ public class Game {
                 clearBoard(playerBoard);
                 System.out.println("\n[[All allied ships destroyed.]]\n");
                 Utilities.enterToContinue();
+                break;
+            case 5:
                 break;
             case 0:
                 clearBoard(computerBoardHidden);
